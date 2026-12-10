@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hospital Management System</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="login" class="login hidden">
+  <form id="loginForm" class="card login-card">
+    <h1>🏥 Hospital Management</h1>
+    <p class="muted">Sign in to continue</p>
+    <label>Username<input name="username" value="admin" autocomplete="username" required></label>
+    <label>Password<input name="password" type="password" value="admin123" autocomplete="current-password" required></label>
+    <div id="loginErr" class="error"></div>
+    <button class="btn primary" type="submit">Sign in</button>
+  </form>
+</div>
+
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand">🏥 MediCare</div>
+    <nav id="nav">
+      <a href="#dashboard">📊 Dashboard</a>
+      <div class="nav-h">Patient care</div>
+      <a href="#patients">🧑 Patients</a>
+      <a href="#appointments">📅 Appointments</a>
+      <a href="#admissions">🛏️ Admissions</a>
+      <a href="#prescriptions">📝 Prescriptions</a>
+      <a href="#lab_tests">🧪 Lab Tests</a>
+      <div class="nav-h">Hospital</div>
+      <a href="#doctors">🩺 Doctors</a>
+      <a href="#staff">👥 Staff</a>
+      <a href="#departments">🏢 Departments</a>
+      <a href="#rooms">🚪 Rooms &amp; Beds</a>
+      <a href="#medicines">💊 Medicines</a>
+      <a href="#invoices">💳 Billing</a>
+      <div class="nav-h">Help</div>
+      <a href="#functions">⚙️ All 20 Functions</a>
+    </nav>
+    <div class="sidebar-foot">
+      <span id="who"></span>
+      <span><button id="chpw" class="btn small" title="Change password">🔑</button> <button id="logout" class="btn small">Log out</button></span>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar"><h2 id="title"></h2><div id="actions"></div></header>
+    <div id="view"></div>
+  </main>
+</div>
+
+<dialog id="modal"><form id="modalForm" method="dialog"><h3 id="modalTitle"></h3><div id="modalFields"></div>
+  <div id="modalErr" class="error"></div>
+  <div class="row end"><button type="button" class="btn" id="modalCancel">Cancel</button><button class="btn primary" type="submit">Save</button></div>
+</form></dialog>
+
+<dialog id="hist" class="wide"><div id="histBody"></div>
+  <div class="row end"><button class="btn" id="histClose">Close</button></div></dialog>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/app.js"></script>
+</body>
+</html>
